@@ -109,6 +109,68 @@ header.hero{padding:0;background:radial-gradient(120% 95% at 82% 0%,#13889b 0%,#
 .card.n1 .lvl{color:var(--n1)} .card.n2 .lvl{color:var(--n2)} .card.n3 .lvl{color:var(--n3)}
 .ytlink{display:inline-flex;align-items:center;gap:8px;background:#C4302B;color:#fff;text-decoration:none;font-weight:600;padding:10px 16px;border-radius:999px}
 .ytlink:hover{background:#A8231F}
+
+:root{--on-water:#fff}
+@media (prefers-color-scheme: dark){:root{--on-water:#071A24}}
+.btn.primary{color:var(--on-water)}
+.chip input:checked + span{color:var(--on-water)}
+body{padding-bottom:96px}
+.favbtn{grid-row:1}
+.addbtn{grid-column:2;grid-row:2 / span 2;align-self:end;justify-self:end;white-space:nowrap;border:1px solid var(--water);background:transparent;color:var(--water);border-radius:999px;padding:6px 12px;font-weight:600;font-size:.88rem;cursor:pointer}
+.addbtn:hover{background:rgba(14,124,134,.12)}
+.addbtn.on{background:var(--water);color:var(--on-water)}
+@media (max-width:560px){.addbtn{grid-column:1;grid-row:auto;justify-self:start}}
+textarea.nota{width:100%;min-height:72px;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--tile);color:var(--ink);font:inherit;resize:vertical}
+.hint{color:var(--muted);font-size:.88rem;margin:4px 0}
+.barra{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--deep);color:#fff;border-top:3px solid var(--rope);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px))}
+.barra-in{max-width:960px;margin:0 auto;display:flex;gap:14px;align-items:center;justify-content:space-between}
+.barra-info{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}
+.barra-info strong{font-family:'Bricolage Grotesque','Figtree',system-ui,sans-serif;font-size:1.05rem}
+#barraTxt{font-size:.88rem;color:#BFE0E3}
+.prog{height:8px;background:rgba(255,255,255,.22);border-radius:99px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--rope);border-radius:99px;transition:width .2s}
+.prog.over i{background:#FF8A80}
+.barra .btn.primary{background:var(--rope);border-color:var(--rope);color:#0B2A3C}
+dialog.wide{max-width:780px;width:94%;max-height:92vh;overflow:auto}
+dialog .prog{background:var(--line)}
+.ses-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.express{background:var(--tile);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:16px}
+.express h3{font-size:1.05rem;margin-bottom:4px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:10px 0 12px}
+.objrow{display:flex;flex-wrap:wrap;gap:14px;align-items:end;margin-bottom:6px}
+.objrow label{width:170px}
+.totalbox{flex:1;min-width:190px}
+.totalbox strong{font-family:'Bricolage Grotesque','Figtree',system-ui,sans-serif;font-size:1.4rem}
+.totalbox .prog{margin-top:6px}
+.bloque h3{font-size:1.05rem;margin:16px 0 6px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.bmin{font-family:'Figtree',system-ui,sans-serif;font-weight:500;font-size:.9rem;color:var(--muted)}
+ol.items{list-style:none;margin:0;padding:0}
+.item{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;background:var(--paper)}
+.it-top{display:flex;justify-content:space-between;gap:10px}
+.it-min{color:var(--muted);white-space:nowrap}
+.it-ctl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px;font-size:.88rem}
+.it-ctl select{width:auto;padding:5px 8px;font-size:.88rem}
+.mini{border:1px solid var(--line);background:var(--tile);border-radius:8px;padding:4px 10px;cursor:pointer;font-size:.88rem}
+.mini:hover:not(:disabled){border-color:var(--water)}
+.mini:disabled{opacity:.4;cursor:default}
+.ses-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+#printSesion{display:none}
+@page{margin:14mm}
+@media print{
+  body>*:not(#printSesion){display:none!important}
+  body{background:#fff;padding:0}
+  #printSesion{display:block;color:#000;font:13px/1.4 'Figtree',Arial,sans-serif}
+  #printSesion h1{font-size:26px;margin:0;color:#000}
+  #printSesion .psub{margin:2px 0 14px;color:#333}
+  #printSesion h2{font-size:17px;margin:16px 0 6px;border-bottom:2px solid #000;padding-bottom:3px;color:#000}
+  #printSesion h2 small{font-weight:400;font-size:13px}
+  .pitem{break-inside:avoid;margin:0 0 10px}
+  .pt{display:flex;align-items:center;gap:8px}
+  .pt strong{flex:1}
+  .chk{width:12px;height:12px;border:1.5px solid #000;display:inline-block;flex:none}
+  #printSesion ul{margin:4px 0 0 28px;padding:0}
+  #printSesion p{margin:3px 0 0 20px}
+}
 </style>
 </head>
 <body>
@@ -197,7 +259,8 @@ header.hero{padding:0;background:radial-gradient(120% 95% at 82% 0%,#13889b 0%,#
     <div class="actions">
       <button class="btn primary" type="submit">Buscar</button>
       <button class="btn" type="button" id="btnLimpiar">Quitar filtros</button>
-      <label class="fav-check"><input type="checkbox" id="fFav"> Solo mis favoritos</label>
+      <label class="chip"><input type="checkbox" id="fFav"><span id="favLabel">★ Favoritos (0)</span></label>
+      <button class="btn" type="button" data-action="expres">⚡ Sesión exprés</button>
     </div>
   </form>
 
@@ -237,6 +300,54 @@ header.hero{padding:0;background:radial-gradient(120% 95% at 82% 0%,#13889b 0%,#
   </form>
 </dialog>
 
+<div id="barra" class="barra">
+  <div class="barra-in">
+    <div class="barra-info">
+      <strong>Mi entrenamiento</strong>
+      <span id="barraTxt">Aún no has añadido ejercicios</span>
+      <div class="prog" aria-hidden="true"><i id="barraProg"></i></div>
+    </div>
+    <button class="btn primary" type="button" data-action="abrir-sesion">Abrir</button>
+  </div>
+</div>
+
+<dialog id="dlgSesion" class="wide">
+  <div class="ses-head">
+    <h2>Mi entrenamiento</h2>
+    <button class="btn" type="button" data-close="dlgSesion">Cerrar</button>
+  </div>
+
+  <section class="express">
+    <h3>⚡ Modo exprés</h3>
+    <p class="hint">Pon tres datos y la app arma una sesión equilibrada: calentamiento, parte principal y vuelta a la calma.</p>
+    <div class="grid3">
+      <label class="f">Edad (años)<input type="number" id="xEdad" min="3" max="99" placeholder="10"></label>
+      <label class="f">Nivel<select id="xNivel"></select></label>
+      <label class="f">Duración (min)<input type="number" id="xDur" min="15" max="120" value="45"></label>
+    </div>
+    <button class="btn primary" type="button" data-action="crear-expres">Crear sesión</button>
+  </section>
+
+  <div class="objrow">
+    <label class="f">Duración objetivo (min)<input type="number" id="sObj" min="5" max="180"></label>
+    <div class="totalbox">
+      <strong id="sTotal"></strong> <span id="sDif" class="hint"></span>
+      <div class="prog" aria-hidden="true"><i id="sProg"></i></div>
+    </div>
+  </div>
+
+  <p id="sMsg" class="hint" role="status" aria-live="polite"></p>
+  <div id="bloques"></div>
+
+  <div class="ses-actions">
+    <button class="btn primary" type="button" data-action="copiar">Copiar esquema</button>
+    <button class="btn" type="button" data-action="pdf">Exportar PDF</button>
+    <button class="btn" type="button" data-action="vaciar">Vaciar sesión</button>
+  </div>
+</dialog>
+
+<div id="printSesion" aria-hidden="true"></div>
+
 <script>
 const SUPABASE_URL = 'https://yfkzkmgiilqwiqvdwysw.supabase.co';
 const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inlma3prbWdpaWxxd2lxdmR3eXN3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2NTc5OTUsImV4cCI6MjExMjIzMzk5NX0.8yFhg8Y_Q2rf1qENmYYxUoLUf_NdrBxDtoRzJeNRd0c';
@@ -246,7 +357,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 
 let sb = null;
 let niveles = [], habilidades = [], materiales = [], ejercicios = [], variantes = [];
-let user = null, nadadores = [], favs = new Set(), evaluaciones = [];
+let user = null, nadadores = [], favs = new Set([].concat(lsGet('swimkit_favs', []))), evaluaciones = [];
 const openIds = new Set();
 
 function msg(texto, esError = false) {
@@ -271,7 +382,7 @@ async function cargarCatalogo() {
 
 async function cargarUsuario() {
   if (!user) {
-    nadadores = []; favs = new Set(); evaluaciones = [];
+    nadadores = []; favs = new Set([].concat(lsGet('swimkit_favs', []))); evaluaciones = [];
   } else {
     const [n, f, ev] = await Promise.all([
       sb.from('nadador').select('*').order('nombre'),
@@ -279,7 +390,12 @@ async function cargarUsuario() {
       sb.from('evaluacion').select('*, nadador(nombre), evaluacion_criterio(cumplido)').order('fecha', { ascending: false })
     ]);
     nadadores = n.data || [];
-    favs = new Set((f.data || []).map(x => x.id_ejercicio));
+    const servidor = new Set((f.data || []).map(x => x.id_ejercicio));
+    const locales = [].concat(lsGet('swimkit_favs', []));
+    favs = new Set([...servidor, ...locales]);
+    lsSet('swimkit_favs', [...favs]);
+    const nuevos = locales.filter(id => !servidor.has(id)).map(id => ({ id_usuario: user.id, id_ejercicio: id }));
+    if (nuevos.length) sb.from('favorito').upsert(nuevos, { onConflict: 'id_usuario,id_ejercicio', ignoreDuplicates: true }).then(() => {});
     evaluaciones = ev.data || [];
   }
   pintarUserbar();
@@ -398,6 +514,7 @@ function tarjeta(e) {
   const regs = vars.filter(v => v.tipo === 'regresion');
   const btnVar = (v, cls) => `<button type="button" class="${cls}" data-action="ir" data-id="${v.id}">${esc(v.titulo)}</button>`;
   const esFav = favs.has(e.id_ejercicio);
+  const enS = enSesion(e.id_ejercicio);
 
   return `<article class="card n${e.id_nivel}" data-id="${e.id_ejercicio}">
   <details data-id="${e.id_ejercicio}" ${openIds.has(e.id_ejercicio) ? 'open' : ''}>
@@ -407,6 +524,7 @@ function tarjeta(e) {
         aria-pressed="${esFav}" aria-label="${esFav ? 'Quitar de favoritos' : 'Guardar en favoritos'}">${esFav ? '★' : '☆'}</button>
       <span class="meta">${esc(nivel?.nombre || '')} · ${edad} · ${e.duracion_min || '?'} min</span>
       <span class="tags">${habs.map(h => `<span class="tag">${esc(h)}</span>`).join('')}${mats.map(m => `<span class="tag mat">${esc(m)}</span>`).join('')}</span>
+      <button type="button" class="addbtn ${enS ? 'on' : ''}" data-action="add-sesion" data-id="${e.id_ejercicio}" aria-pressed="${enS}">${enS ? '✓ En mi sesión' : '+ Añadir a mi sesión'}</button>
     </summary>
     <div class="body">
       <h4>Vídeo de demostración</h4>
@@ -416,6 +534,9 @@ function tarjeta(e) {
       <p><strong>Material:</strong> ${mats.length ? esc(mats.join(', ')) : 'no necesita'}</p>
       ${regs.length ? `<h4>Si te cuesta (regresiones)</h4><div class="vars">${regs.map(v => btnVar(v, 'reg')).join('')}</div>` : ''}
       ${progs.length ? `<h4>Para avanzar (progresiones)</h4><div class="vars">${progs.map(v => btnVar(v, 'prog')).join('')}</div>` : ''}
+      <h4>Mis notas de campo</h4>
+      <textarea class="nota" data-id="${e.id_ejercicio}" rows="3" placeholder="Ej.: con un grupo de 8 años funciona mejor en calle poco profunda">${esc(notas[e.id_ejercicio] || '')}</textarea>
+      <p class="hint">Se guardan solo en este dispositivo.</p>
       <div class="check" data-id="${e.id_ejercicio}">
         <h4>Checklist de técnica</h4>
         <ul class="crit">${crit.map(c => `<li><label><input type="checkbox" data-crit="${c.id_criterio}"> ${esc(c.descripcion)}</label></li>`).join('')}</ul>
@@ -441,21 +562,20 @@ function render() {
   $('lista').innerHTML = lista.length
     ? lista.map(tarjeta).join('')
     : '<div class="empty">Ningún ejercicio coincide. Prueba a quitar algún filtro.</div>';
+  $('favLabel').textContent = `★ Favoritos (${favs.size})`;
 }
 
 /* ---------- Acciones ---------- */
 async function alternarFavorito(id) {
-  if (!user) { $('dlgAuth').showModal(); return; }
-  if (favs.has(id)) {
-    const { error } = await sb.from('favorito').delete().eq('id_usuario', user.id).eq('id_ejercicio', id);
-    if (error) return msg(error.message, true);
-    favs.delete(id);
-  } else {
-    const { error } = await sb.from('favorito').insert({ id_usuario: user.id, id_ejercicio: id });
-    if (error) return msg(error.message, true);
-    favs.add(id);
-  }
+  if (favs.has(id)) favs.delete(id); else favs.add(id);
+  lsSet('swimkit_favs', [...favs]);
   render();
+  if (user) {
+    const r = favs.has(id)
+      ? await sb.from('favorito').upsert({ id_usuario: user.id, id_ejercicio: id }, { onConflict: 'id_usuario,id_ejercicio', ignoreDuplicates: true })
+      : await sb.from('favorito').delete().eq('id_usuario', user.id).eq('id_ejercicio', id);
+    if (r.error) msg('Favorito guardado en este dispositivo, pero no en tu cuenta: ' + r.error.message, true);
+  }
 }
 
 async function guardarEvaluacion(id, zona) {
@@ -556,6 +676,306 @@ $('formNad').addEventListener('submit', async e => {
   pintarListaNadadores();
 });
 
+/* ---------- Mi entrenamiento: sesión, modo exprés y notas ---------- */
+const FASES = [
+  { id: 'calentamiento', nombre: 'Calentamiento' },
+  { id: 'principal', nombre: 'Parte principal' },
+  { id: 'vuelta_calma', nombre: 'Vuelta a la calma' }
+];
+
+function lsGet(k, def) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : def; } catch { return def; } }
+function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* sin almacenamiento */ } }
+
+let notas = lsGet('swimkit_notas', {});
+let plan = Object.assign({ objetivo: 45, items: [], params: null, metas: null }, lsGet('swimkit_sesion', {}));
+
+const ej = id => ejercicios.find(e => e.id_ejercicio === id);
+const durEj = e => e.duracion_min || 5;
+const minItem = it => { const e = ej(it.id); return e ? durEj(e) * it.series : 0; };
+const totalMin = () => plan.items.reduce((a, it) => a + minItem(it), 0);
+const minFase = f => plan.items.filter(it => it.fase === f).reduce((a, it) => a + minItem(it), 0);
+const enSesion = id => plan.items.some(it => it.id === id);
+const materialesDe = e => e.ejercicio_material.map(x => materiales.find(m => m.id_material === x.id_material)?.nombre).filter(Boolean);
+
+function sMsg(t, err = false) { const el = $('sMsg'); el.textContent = t || ''; el.className = err ? 'err' : 'hint'; }
+
+function limpiarPlan() {
+  plan.items = (Array.isArray(plan.items) ? plan.items : []).filter(it => ej(it.id)).map(it => ({
+    id: it.id,
+    fase: FASES.some(f => f.id === it.fase) ? it.fase : 'principal',
+    series: Math.min(5, Math.max(1, +it.series || 1))
+  }));
+  plan.objetivo = +plan.objetivo || 45;
+}
+
+function guardarPlan() { lsSet('swimkit_sesion', plan); pintarBarra(); }
+
+function pintarBarra() {
+  const t = totalMin(), n = plan.items.length, obj = plan.objetivo || 0;
+  $('barraTxt').textContent = n
+    ? `${n} ${n === 1 ? 'ejercicio' : 'ejercicios'} · ${t} / ${obj} min`
+    : 'Aún no has añadido ejercicios';
+  $('barraProg').style.width = (obj ? Math.min(100, Math.round(t / obj * 100)) : 0) + '%';
+  $('barraProg').parentElement.classList.toggle('over', t > obj);
+}
+
+function itemHtml(it, i, pos, n) {
+  const e = ej(it.id);
+  if (!e) return '';
+  const d = durEj(e);
+  return `<li class="item">
+    <div class="it-top"><strong>${esc(e.titulo)}</strong><span class="it-min">${d * it.series} min${it.series > 1 ? ` (${it.series} × ${d})` : ''}</span></div>
+    <div class="it-ctl">
+      <button type="button" class="mini" data-action="serie-menos" data-i="${i}" aria-label="Una serie menos">−</button>
+      <span>${it.series} ${it.series === 1 ? 'serie' : 'series'}</span>
+      <button type="button" class="mini" data-action="serie-mas" data-i="${i}" aria-label="Una serie más">+</button>
+      <button type="button" class="mini" data-action="subir" data-i="${i}" ${pos === 0 ? 'disabled' : ''} aria-label="Subir">↑</button>
+      <button type="button" class="mini" data-action="bajar" data-i="${i}" ${pos === n - 1 ? 'disabled' : ''} aria-label="Bajar">↓</button>
+      <select class="fase-sel" data-i="${i}" aria-label="Bloque de la sesión">${FASES.map(f => `<option value="${f.id}" ${f.id === it.fase ? 'selected' : ''}>${f.nombre}</option>`).join('')}</select>
+      <button type="button" class="mini" data-action="cambiar" data-i="${i}">Cambiar ejercicio</button>
+      <button type="button" class="mini" data-action="quitar" data-i="${i}" aria-label="Quitar de la sesión">✕</button>
+    </div></li>`;
+}
+
+function pintarPlan() {
+  const t = totalMin(), obj = plan.objetivo;
+  $('sObj').value = obj;
+  $('sTotal').textContent = `${t} / ${obj} min`;
+  $('sDif').textContent = t > obj ? `Te pasas ${t - obj} min` : t < obj ? `Te faltan ${obj - t} min` : 'Justo en el objetivo';
+  $('sProg').style.width = (obj ? Math.min(100, Math.round(t / obj * 100)) : 0) + '%';
+  $('sProg').parentElement.classList.toggle('over', t > obj);
+  $('bloques').innerHTML = FASES.map(f => {
+    const its = plan.items.map((it, i) => ({ it, i })).filter(x => x.it.fase === f.id);
+    const meta = plan.metas && plan.metas[f.id];
+    return `<section class="bloque"><h3>${f.nombre} <span class="bmin">${minFase(f.id)} min${meta ? ` (objetivo ${meta})` : ''}</span></h3>` +
+      (its.length
+        ? `<ol class="items">${its.map(({ it, i }, pos) => itemHtml(it, i, pos, its.length)).join('')}</ol>`
+        : '<p class="hint">Vacío. Añade ejercicios desde la lista o usa el modo exprés.</p>') +
+      '</section>';
+  }).join('');
+}
+
+function abrirPlan() {
+  $('xNivel').innerHTML = niveles.map(n => `<option value="${n.id_nivel}">${esc(n.nombre)}</option>`).join('');
+  const p = plan.params;
+  $('xEdad').value = $('fEdad').value || (p ? p.edad : '');
+  $('xNivel').value = String($('fNivel').value || (p ? p.nivel : (niveles[0] ? niveles[0].id_nivel : '')));
+  $('xDur').value = $('fDur').value || plan.objetivo || 45;
+  sMsg('');
+  pintarPlan();
+  $('dlgSesion').showModal();
+}
+
+function alternarSesion(id) {
+  const i = plan.items.findIndex(it => it.id === id);
+  if (i >= 0) plan.items.splice(i, 1);
+  else { const e = ej(id); if (!e) return; plan.items.push({ id, fase: e.fase || 'principal', series: 1 }); }
+  guardarPlan();
+  render();
+}
+
+function mover(i, dir) {
+  const f = plan.items[i].fase;
+  let j = i + dir;
+  while (j >= 0 && j < plan.items.length && plan.items[j].fase !== f) j += dir;
+  if (j < 0 || j >= plan.items.length) return;
+  [plan.items[i], plan.items[j]] = [plan.items[j], plan.items[i]];
+}
+
+function mezclar(a) {
+  a = a.slice();
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+
+function candidatos(fase, edad, nivel, excluir) {
+  return ejercicios.filter(e =>
+    (e.fase || 'principal') === fase &&
+    !excluir.has(e.id_ejercicio) &&
+    (edad == null || (e.edad_minima <= edad && (e.edad_maxima == null || edad <= e.edad_maxima))) &&
+    (nivel == null || e.id_nivel <= nivel));
+}
+
+function cambiar(i) {
+  const it = plan.items[i];
+  const p = plan.params || {
+    edad: $('fEdad').value === '' ? null : +$('fEdad').value,
+    nivel: $('fNivel').value === '' ? null : +$('fNivel').value
+  };
+  const usados = new Set(plan.items.map(x => x.id));
+  const cand = candidatos(it.fase, p.edad, p.nivel, usados);
+  if (!cand.length) { sMsg('No hay otro ejercicio de este bloque que encaje con esa edad y nivel.', true); return; }
+  const actual = ej(it.id);
+  cand.sort((a, b) => Math.abs(durEj(a) - durEj(actual)) - Math.abs(durEj(b) - durEj(actual)));
+  const nuevo = cand[Math.floor(Math.random() * Math.min(3, cand.length))];
+  it.id = nuevo.id_ejercicio;
+  sMsg(`Cambiado por «${nuevo.titulo}».`);
+}
+
+function crearExpres() {
+  const edad = $('xEdad').value === '' ? null : +$('xEdad').value;
+  const nivel = +$('xNivel').value;
+  const dur = +$('xDur').value;
+  if (edad === null || !dur) { sMsg('Escribe la edad y la duración.', true); return; }
+  if (dur < 15) { sMsg('La sesión exprés necesita al menos 15 minutos.', true); return; }
+
+  const metas = { calentamiento: Math.round(dur * 0.22), vuelta_calma: Math.round(dur * 0.22) };
+  metas.principal = dur - metas.calentamiento - metas.vuelta_calma;
+  const nuevos = [], usados = new Set(), faltan = [];
+
+  for (const f of FASES) {
+    const cand = mezclar(candidatos(f.id, edad, nivel, usados))
+      .sort((a, b) => (a.id_nivel === nivel ? 0 : 1) - (b.id_nivel === nivel ? 0 : 1));
+    const meta = metas[f.id];
+    let suma = 0;
+    const bloque = [];
+    for (const e of cand) {
+      const d = durEj(e);
+      if (suma + d <= meta + 2) {
+        bloque.push({ id: e.id_ejercicio, fase: f.id, series: 1 });
+        usados.add(e.id_ejercicio);
+        suma += d;
+        if (suma >= meta - 1) break;
+      }
+    }
+    if (!bloque.length && cand.length) {
+      bloque.push({ id: cand[0].id_ejercicio, fase: f.id, series: 1 });
+      usados.add(cand[0].id_ejercicio);
+      suma = durEj(cand[0]);
+    }
+    if (!bloque.length) { faltan.push(f.nombre.toLowerCase()); continue; }
+    let guarda = 0, k = 0;
+    while (suma < meta - 1 && guarda++ < 30) {
+      const it = bloque[k % bloque.length];
+      const d = durEj(ej(it.id));
+      if (it.series < 4 && suma + d <= meta + 2) { it.series++; suma += d; }
+      k++;
+    }
+    nuevos.push(...bloque);
+  }
+
+  plan = { objetivo: dur, items: nuevos, params: { edad, nivel }, metas };
+  guardarPlan();
+  pintarPlan();
+  render();
+  sMsg(faltan.length
+    ? `Sesión creada, pero no hay ejercicios de ${faltan.join(' ni de ')} para esa edad y nivel. Añádelos a mano.`
+    : `Sesión creada: ${totalMin()} min. Usa «Cambiar ejercicio» si alguno no te convence.`,
+    faltan.length > 0);
+}
+
+function textoPlan() {
+  const p = plan.params;
+  let out = `SwimKit · Sesión de ${plan.objetivo} min (${totalMin()} min planificados)\n`;
+  if (p) out += `Edad: ${p.edad} años · Nivel: ${niveles.find(n => n.id_nivel === p.nivel)?.nombre || ''}\n`;
+  FASES.forEach(f => {
+    const its = plan.items.filter(it => it.fase === f.id);
+    if (!its.length) return;
+    out += `\n${f.nombre} · ${minFase(f.id)} min\n`;
+    its.forEach((it, k) => {
+      const e = ej(it.id);
+      if (!e) return;
+      out += `${k + 1}. ${e.titulo} — ${minItem(it)} min${it.series > 1 ? ` (${it.series} series de ${durEj(e)})` : ''}\n`;
+      const mats = materialesDe(e);
+      if (mats.length) out += `   Material: ${mats.join(', ')}\n`;
+      const crit = [...e.criterio].sort((a, b) => a.orden - b.orden).map(c => c.descripcion);
+      if (crit.length) out += `   Fíjate en: ${crit.join('; ')}\n`;
+      const nota = (notas[e.id_ejercicio] || '').trim().replace(/\s*\n+\s*/g, ' ');
+      if (nota) out += `   Nota: ${nota}\n`;
+    });
+  });
+  return out;
+}
+
+async function copiarPlan() {
+  if (!plan.items.length) { sMsg('Añade ejercicios antes de copiar.', true); return; }
+  const txt = textoPlan();
+  try {
+    await navigator.clipboard.writeText(txt);
+    sMsg('Esquema copiado. Pégalo en tus notas o en un mensaje para llevarlo al borde de la piscina.');
+  } catch {
+    const ta = document.createElement('textarea');
+    ta.value = txt; document.body.appendChild(ta); ta.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch { ok = false; }
+    ta.remove();
+    sMsg(ok ? 'Esquema copiado.' : 'No se pudo copiar automáticamente.', !ok);
+  }
+}
+
+function htmlImpresion() {
+  const p = plan.params;
+  const fecha = new Date().toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
+  const sub = [`${totalMin()} min planificados`, p ? `${p.edad} años` : null, p ? niveles.find(n => n.id_nivel === p.nivel)?.nombre : null, fecha].filter(Boolean).join(', ');
+  const bloques = FASES.map(f => {
+    const its = plan.items.filter(it => it.fase === f.id).map(it => ({ it, e: ej(it.id) })).filter(x => x.e);
+    if (!its.length) return '';
+    return `<h2>${f.nombre} <small>${minFase(f.id)} min</small></h2>` + its.map(({ it, e }) => {
+      const mats = materialesDe(e);
+      const crit = [...e.criterio].sort((a, b) => a.orden - b.orden);
+      const nota = (notas[e.id_ejercicio] || '').trim();
+      return `<div class="pitem"><div class="pt"><span class="chk"></span><strong>${esc(e.titulo)}</strong><span>${minItem(it)} min${it.series > 1 ? ` (${it.series} series)` : ''}</span></div>` +
+        (mats.length ? `<p>Material: ${esc(mats.join(', '))}</p>` : '') +
+        (crit.length ? `<ul>${crit.map(c => `<li>${esc(c.descripcion)}</li>`).join('')}</ul>` : '') +
+        (nota ? `<p>Nota: ${esc(nota)}</p>` : '') + '</div>';
+    }).join('');
+  }).join('');
+  return `<h1>SwimKit</h1><p class="psub">Sesión de entrenamiento: ${esc(sub)}</p>${bloques}`;
+}
+
+function exportarPDF() {
+  if (!plan.items.length) { sMsg('Añade ejercicios antes de exportar.', true); return; }
+  $('printSesion').innerHTML = htmlImpresion();
+  $('dlgSesion').close();
+  setTimeout(() => window.print(), 150);
+}
+
+document.addEventListener('click', ev => {
+  const b = ev.target.closest('[data-action]');
+  if (!b) return;
+  const a = b.dataset.action, id = +b.dataset.id, i = +b.dataset.i;
+  const it = plan.items[i];
+  switch (a) {
+    case 'add-sesion': ev.preventDefault(); ev.stopPropagation(); alternarSesion(id); return;
+    case 'expres': case 'abrir-sesion': abrirPlan(); return;
+    case 'crear-expres': crearExpres(); return;
+    case 'copiar': copiarPlan(); return;
+    case 'pdf': exportarPDF(); return;
+    case 'serie-mas': if (it && it.series < 5) it.series++; break;
+    case 'serie-menos': if (it && it.series > 1) it.series--; break;
+    case 'subir': mover(i, -1); break;
+    case 'bajar': mover(i, 1); break;
+    case 'quitar': if (it) plan.items.splice(i, 1); break;
+    case 'cambiar': if (it) cambiar(i); break;
+    case 'vaciar':
+      if (plan.items.length && !confirm('¿Vaciar toda la sesión?')) return;
+      plan.items = []; plan.metas = null; plan.params = null; sMsg(''); break;
+    default: return;
+  }
+  guardarPlan(); pintarPlan(); render();
+});
+
+document.addEventListener('change', ev => {
+  if (ev.target.matches('select.fase-sel')) {
+    const it = plan.items[+ev.target.dataset.i];
+    if (it) { it.fase = ev.target.value; guardarPlan(); pintarPlan(); }
+  }
+});
+
+document.addEventListener('input', ev => {
+  if (ev.target.matches('textarea.nota')) {
+    const id = +ev.target.dataset.id, v = ev.target.value;
+    if (v.trim()) notas[id] = v; else delete notas[id];
+    lsSet('swimkit_notas', notas);
+  }
+});
+
+$('sObj').addEventListener('change', () => {
+  plan.objetivo = Math.min(180, Math.max(5, +$('sObj').value || 45));
+  guardarPlan(); pintarPlan();
+});
+$('fFav').addEventListener('change', render);
+
 /* ---------- Inicio ---------- */
 async function iniciar() {
   if (SUPABASE_URL.includes('PEGA_AQUI') || SUPABASE_ANON_KEY.includes('PEGA_AQUI')) {
@@ -570,6 +990,8 @@ async function iniciar() {
     return;
   }
   pintarFiltros();
+  limpiarPlan();
+  pintarBarra();
   const { data } = await sb.auth.getSession();
   user = data.session?.user || null;
   await cargarUsuario();
