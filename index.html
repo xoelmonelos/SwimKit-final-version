@@ -18,6 +18,7 @@
   :root{ --tile:#0C1E27; --paper:#12303D; --ink:#E7F3F2; --muted:#9CBBC5; --line:#25495A; --deep:#071A24; --water:#4FC3CC; --danger:#FF8A80; }
 }
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 body{margin:0;background:var(--tile);color:var(--ink);font:16px/1.55 'Figtree',system-ui,sans-serif}
 h1,h2,h3,h4{font-family:'Bricolage Grotesque','Figtree',system-ui,sans-serif;margin:0;line-height:1.15}
 button,input,select{font:inherit;color:inherit}
@@ -89,16 +90,81 @@ dialog h2{font-size:1.3rem}
 .nadlist{list-style:none;padding:0;margin:0}
 .nadlist li{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
 footer{max-width:960px;margin:0 auto;padding:10px 20px 30px;color:var(--muted);font-size:.85rem}
+
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+header.hero{padding:0;background:radial-gradient(120% 95% at 82% 0%,#13889b 0%,#0A4D68 46%,#071F2E 100%);overflow:hidden}
+.hero-in{max-width:960px;margin:0 auto;padding:16px 20px 0}
+.hero-top{display:flex;justify-content:flex-end;min-height:38px}
+.hero-body{display:grid;grid-template-columns:1fr 1.05fr;gap:8px 24px;align-items:center;padding:8px 0 26px}
+.hero h1{font-size:clamp(3.4rem,11vw,6rem);font-weight:700;letter-spacing:-.035em;line-height:.95}
+.hero .lead{margin:16px 0 22px;font-size:1.08rem;color:#CBE7EA;max-width:34ch}
+.cta{display:inline-block;background:var(--rope);color:#0B2A3C;font-weight:600;padding:12px 24px;border-radius:999px;text-decoration:none}
+.cta:hover{background:#FFD23F}
+.swimmer{width:100%;height:auto;display:block}
+@media (max-width:720px){.hero-body{grid-template-columns:1fr}.swimmer{max-width:440px;margin:0 auto}}
+#filtros{scroll-margin-top:16px}
+.card h3{display:flex;align-items:center;gap:10px}
+.lvl{flex:none;color:var(--muted)}
+.card.n1 .lvl{color:var(--n1)} .card.n2 .lvl{color:var(--n2)} .card.n3 .lvl{color:var(--n3)}
+.ytlink{display:inline-flex;align-items:center;gap:8px;background:#C4302B;color:#fff;text-decoration:none;font-weight:600;padding:10px 16px;border-radius:999px}
+.ytlink:hover{background:#A8231F}
 </style>
 </head>
 <body>
-<header>
-  <div class="top">
-    <div>
-      <h1>SwimKit</h1>
-      <p>Encuentra ejercicios de natación para mejorar tu técnica</p>
+<header class="hero">
+  <div class="hero-in">
+    <div class="hero-top"><div id="userbar"></div></div>
+    <div class="hero-body">
+      <div class="hero-text">
+        <h1>SwimKit</h1>
+        <p class="lead">Ejercicios con vídeo para mejorar tu viraje, tu patada, tu salto de cabeza y tu subacuática. Elige habilidad, nivel, edad y material, y empieza a nadar mejor.</p>
+        <a class="cta" href="#filtros">Buscar ejercicios</a>
+      </div>
+      <svg class="swimmer" viewBox="0 0 520 320" role="img" aria-label="Ilustración de una nadadora haciendo crol">
+        <defs>
+          <linearGradient id="agua" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#4CC3CF" stop-opacity=".8"/>
+            <stop offset="1" stop-color="#0A4D68" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="aguaH" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+            <stop offset=".12" stop-color="#fff" stop-opacity="1"/>
+            <stop offset=".88" stop-color="#fff" stop-opacity="1"/>
+            <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+          </linearGradient>
+          <mask id="fundido"><rect x="0" y="0" width="520" height="320" fill="url(#aguaH)"/></mask>
+        </defs>
+        <circle cx="430" cy="66" r="44" fill="#F5B700" opacity=".2"/>
+        <circle cx="430" cy="66" r="24" fill="#F5B700" opacity=".25"/>
+        <g stroke-linecap="round" stroke-linejoin="round">
+          <path d="M205 182 L122 174" stroke="#E9B28A" stroke-width="15" fill="none"/>
+          <path d="M205 188 L118 204" stroke="#E9B28A" stroke-width="15" fill="none"/>
+          <path d="M330 186 L440 212" stroke="#E9B28A" stroke-width="13" fill="none"/>
+          <ellipse cx="268" cy="176" rx="84" ry="21" fill="#E9B28A"/>
+          <path d="M196 170 Q226 160 240 176 Q228 196 196 192 Z" fill="#0A3D55"/>
+          <path d="M296 168 Q286 86 392 140" stroke="#E9B28A" stroke-width="13" fill="none"/>
+          <circle cx="395" cy="142" r="8" fill="#E9B28A"/>
+          <circle cx="352" cy="168" r="20" fill="#E9B28A"/>
+          <path d="M332 166 A20 20 0 0 1 372 166 Z" fill="#F5B700"/>
+          <rect x="360" y="162" width="15" height="9" rx="4.5" fill="#0B2A3C"/>
+          <rect x="363" y="164.5" width="9" height="4" rx="2" fill="#9FE3EA"/>
+        </g>
+        <g mask="url(#fundido)">
+          <path d="M0 186 Q32 176 64 186 T128 186 T192 186 T256 186 T320 186 T384 186 T448 186 T512 186 T576 186 L576 320 L0 320 Z" fill="url(#agua)"/>
+          <path d="M0 226 Q36 216 72 226 T144 226 T216 226 T288 226 T360 226 T432 226 T504 226 T576 226 L576 320 L0 320 Z" fill="#4CC3CF" opacity=".18"/>
+        </g>
+        
+        <g fill="#fff">
+          <circle cx="108" cy="168" r="5" opacity=".85"/><circle cx="95" cy="176" r="3.5" opacity=".8"/>
+          <circle cx="114" cy="156" r="3" opacity=".8"/><circle cx="90" cy="162" r="2.5" opacity=".7"/>
+          <circle cx="330" cy="96" r="2.5" opacity=".8"/><circle cx="350" cy="80" r="2" opacity=".7"/><circle cx="318" cy="110" r="2" opacity=".7"/>
+        </g>
+        <g fill="none" stroke="#fff" stroke-width="1.5" opacity=".55">
+          <circle cx="400" cy="196" r="4"/><circle cx="414" cy="206" r="3"/><circle cx="388" cy="208" r="2.5"/>
+        </g>
+      </svg>
     </div>
-    <div id="userbar"></div>
   </div>
   <div class="rope" aria-hidden="true"></div>
 </header>
@@ -119,6 +185,9 @@ footer{max-width:960px;margin:0 auto;padding:10px 20px 30px;color:var(--muted);f
       </label>
       <label class="f">Edad (años)
         <input type="number" id="fEdad" min="0" max="99" placeholder="Cualquiera">
+      </label>
+      <label class="f">Duración máxima (min)
+        <input type="number" id="fDur" min="1" max="120" placeholder="Sin límite">
       </label>
     </div>
     <fieldset>
@@ -269,11 +338,13 @@ function filtrar() {
   const hab = +$('fHab').value || null;
   const niv = +$('fNivel').value || null;
   const edad = $('fEdad').value === '' ? null : +$('fEdad').value;
+  const dur = $('fDur').value === '' ? null : +$('fDur').value;
   const mats = new Set([...document.querySelectorAll('#fMat input:checked')].map(i => +i.value));
   const soloFav = $('fFav').checked;
   return ejercicios.filter(e => {
     if (hab && !e.ejercicio_habilidad.some(x => x.id_habilidad === hab)) return false;
     if (niv && e.id_nivel !== niv) return false;
+    if (dur !== null && e.duracion_min != null && e.duracion_min > dur) return false;
     if (edad !== null && !(e.edad_minima <= edad && (e.edad_maxima == null || edad <= e.edad_maxima))) return false;
     if (mats.size && !e.ejercicio_material.every(x => mats.has(x.id_material))) return false;
     if (soloFav && !favs.has(e.id_ejercicio)) return false;
@@ -282,12 +353,24 @@ function filtrar() {
 }
 
 /* ---------- Tarjetas ---------- */
-function videoHtml(url) {
-  if (!url || url.includes('PENDIENTE')) return '<div class="novideo">Vídeo pendiente de añadir</div>';
+function ytBusqueda(titulo) {
+  return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(titulo + ' natación ejercicio');
+}
+
+function videoHtml(url, titulo) {
+  const enlace = `<a class="ytlink" href="${ytBusqueda(titulo)}" target="_blank" rel="noopener"><span aria-hidden="true">▶</span> Ver demostraciones en YouTube</a>`;
+  if (!url || url.includes('PENDIENTE')) return enlace;
   const yt = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([\w-]{6,})/);
-  if (yt) return `<iframe class="video" src="https://www.youtube.com/embed/${yt[1]}" title="Vídeo del ejercicio" allowfullscreen loading="lazy"></iframe>`;
-  if (/\.(mp4|webm)(\?|$)/i.test(url)) return `<video class="video" src="${esc(url)}" controls></video>`;
-  return `<p><a href="${esc(url)}" target="_blank" rel="noopener">Ver vídeo</a></p>`;
+  if (yt) return `<iframe class="video" src="https://www.youtube.com/embed/${yt[1]}" title="Vídeo del ejercicio" allowfullscreen loading="lazy"></iframe><p>${enlace}</p>`;
+  if (/\.(mp4|webm)(\?|$)/i.test(url)) return `<video class="video" src="${esc(url)}" controls></video><p>${enlace}</p>`;
+  return `<p><a href="${esc(url)}" target="_blank" rel="noopener">Ver vídeo</a></p><p>${enlace}</p>`;
+}
+
+function iconoNivel(id, nombre) {
+  const n = Math.min(Math.max(id, 1), 3);
+  const ys = n === 1 ? [12] : n === 2 ? [9, 16] : [6, 12, 18];
+  const olas = ys.map(y => `<path d="M2 ${y} q2.5 -3 5 0 t5 0 t5 0 t5 0"/>`).join('');
+  return `<svg class="lvl" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" role="img" aria-label="Nivel ${esc(nombre)}"><title>Nivel ${esc(nombre)}</title>${olas}</svg>`;
 }
 
 function historialHtml(id) {
@@ -319,15 +402,15 @@ function tarjeta(e) {
   return `<article class="card n${e.id_nivel}" data-id="${e.id_ejercicio}">
   <details data-id="${e.id_ejercicio}" ${openIds.has(e.id_ejercicio) ? 'open' : ''}>
     <summary>
-      <h3>${esc(e.titulo)}</h3>
+      <h3>${iconoNivel(e.id_nivel, nivel?.nombre || '')}<span>${esc(e.titulo)}</span></h3>
       <button type="button" class="favbtn ${esFav ? 'on' : ''}" data-action="fav" data-id="${e.id_ejercicio}"
         aria-pressed="${esFav}" aria-label="${esFav ? 'Quitar de favoritos' : 'Guardar en favoritos'}">${esFav ? '★' : '☆'}</button>
       <span class="meta">${esc(nivel?.nombre || '')} · ${edad} · ${e.duracion_min || '?'} min</span>
       <span class="tags">${habs.map(h => `<span class="tag">${esc(h)}</span>`).join('')}${mats.map(m => `<span class="tag mat">${esc(m)}</span>`).join('')}</span>
     </summary>
     <div class="body">
-      <h4>Vídeo de ejemplo</h4>
-      ${videoHtml(e.url_video)}
+      <h4>Vídeo de demostración</h4>
+      ${videoHtml(e.url_video, e.titulo)}
       <h4>Cómo se hace</h4>
       <p>${esc(e.descripcion)}</p>
       <p><strong>Material:</strong> ${mats.length ? esc(mats.join(', ')) : 'no necesita'}</p>
