@@ -171,6 +171,27 @@ ol.items{list-style:none;margin:0;padding:0}
   #printSesion ul{margin:4px 0 0 28px;padding:0}
   #printSesion p{margin:3px 0 0 20px}
 }
+
+.card > details > summary{grid-template-columns:1fr auto auto;grid-template-areas:"title thumb fav" "meta thumb add" "tags thumb add";column-gap:14px}
+.card > details > summary > h3{grid-area:title}
+.card > details > summary > .meta{grid-area:meta}
+.card > details > summary > .tags{grid-area:tags}
+.card > details > summary > .thumb{grid-area:thumb}
+.card > details > summary > .favbtn{grid-area:fav;justify-self:end}
+.card > details > summary > .addbtn{grid-area:add}
+.thumb{position:relative;display:block;width:152px;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#0A3D55;border:1px solid var(--line);align-self:center}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb .play{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(transparent 55%,rgba(0,0,0,.35))}
+.thumb .play i{display:grid;place-items:center;width:38px;height:27px;border-radius:8px;background:rgba(196,48,43,.94);color:#fff;font-size:.8rem;font-style:normal;box-shadow:0 1px 4px rgba(0,0,0,.4)}
+.thumb:hover .play i{background:#E0352F}
+.thumb.nothumb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-decoration:none;background:linear-gradient(135deg,#0A4D68,#13889b)}
+.thumb.nothumb .lvl{color:#fff;width:34px;height:34px}
+.phtxt{color:#fff;font-size:.78rem;font-weight:600}
+@media (max-width:640px){
+  .card > details > summary{grid-template-columns:1fr auto;grid-template-areas:"title fav" "meta meta" "tags tags" "thumb thumb" "add add"}
+  .thumb{width:100%;max-width:280px;justify-self:start}
+  .card > details > summary > .addbtn{justify-self:start}
+}
 </style>
 </head>
 <body>
@@ -482,6 +503,37 @@ function videoHtml(url, titulo) {
   return `<p><a href="${esc(url)}" target="_blank" rel="noopener">Ver vídeo</a></p><p>${enlace}</p>`;
 }
 
+function ytId(url) {
+  if (!url || url.includes('PENDIENTE')) return null;
+  const m = url.match(/(?:youtube\.com\/watch\?(?:[^#]*&)?v=|youtu\.be\/|youtube\.com\/embed\/|youtube\.com\/shorts\/)([\w-]{6,})/);
+  return m ? m[1] : null;
+}
+
+function miniaturaVacia(idNivel, nombreNivel) {
+  return `${iconoNivel(idNivel, nombreNivel)}<span class="phtxt">▶ Buscar vídeo</span>`;
+}
+
+function miniaturaHtml(e, nivel) {
+  const id = ytId(e.url_video);
+  const etiqueta = `Ver vídeo de demostración: ${e.titulo}`;
+  if (id) {
+    return `<a class="thumb" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener" aria-label="${esc(etiqueta)}" data-nivel="${e.id_nivel}" data-nombre="${esc(nivel?.nombre || '')}" data-busqueda="${esc(ytBusqueda(e.titulo))}">
+      <img class="thumbimg" src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy">
+      <span class="play"><i>▶</i></span></a>`;
+  }
+  return `<a class="thumb nothumb" href="${esc(ytBusqueda(e.titulo))}" target="_blank" rel="noopener" aria-label="Buscar vídeos de demostración: ${esc(e.titulo)}">${miniaturaVacia(e.id_nivel, nivel?.nombre || '')}</a>`;
+}
+
+document.addEventListener('error', ev => {
+  const img = ev.target;
+  if (img && img.matches && img.matches('img.thumbimg')) {
+    const a = img.closest('.thumb');
+    a.classList.add('nothumb');
+    a.href = a.dataset.busqueda;
+    a.innerHTML = miniaturaVacia(+a.dataset.nivel, a.dataset.nombre);
+  }
+}, true);
+
 function iconoNivel(id, nombre) {
   const n = Math.min(Math.max(id, 1), 3);
   const ys = n === 1 ? [12] : n === 2 ? [9, 16] : [6, 12, 18];
@@ -522,6 +574,7 @@ function tarjeta(e) {
       <h3>${iconoNivel(e.id_nivel, nivel?.nombre || '')}<span>${esc(e.titulo)}</span></h3>
       <button type="button" class="favbtn ${esFav ? 'on' : ''}" data-action="fav" data-id="${e.id_ejercicio}"
         aria-pressed="${esFav}" aria-label="${esFav ? 'Quitar de favoritos' : 'Guardar en favoritos'}">${esFav ? '★' : '☆'}</button>
+      ${miniaturaHtml(e, nivel)}
       <span class="meta">${esc(nivel?.nombre || '')} · ${edad} · ${e.duracion_min || '?'} min</span>
       <span class="tags">${habs.map(h => `<span class="tag">${esc(h)}</span>`).join('')}${mats.map(m => `<span class="tag mat">${esc(m)}</span>`).join('')}</span>
       <button type="button" class="addbtn ${enS ? 'on' : ''}" data-action="add-sesion" data-id="${e.id_ejercicio}" aria-pressed="${enS}">${enS ? '✓ En mi sesión' : '+ Añadir a mi sesión'}</button>
